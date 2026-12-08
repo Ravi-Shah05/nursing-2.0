@@ -2,10 +2,17 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import FloatingCTAs from '@/components/FloatingCTAs';
 import Courses from '@/components/Courses';
-import { Hospital, BrainCircuit, UserCheck, BookOpen, ArrowRight } from 'lucide-react';
+import { Hospital, BrainCircuit, UserCheck, BookOpen, ArrowRight, ClipboardEdit, FileCheck2, MessagesSquare, BadgeCheck } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { site } from '@/lib/site';
+
+const joinSteps = [
+  { icon: ClipboardEdit, title: 'Apply Online / Visit Campus', desc: 'Fill the enquiry form or visit our Delsar, Dahod campus for a personalized counseling session.' },
+  { icon: FileCheck2, title: 'Document Verification', desc: 'Our team verifies your 10th and 12th certificates for course eligibility.' },
+  { icon: MessagesSquare, title: 'Counseling & Interaction', desc: 'A short interaction with our principal to understand your career goals.' },
+  { icon: BadgeCheck, title: 'Secure Your Seat', desc: 'Complete the registration to confirm your admission for the current session.' },
+];
 
 export default function Nursing() {
   return (
@@ -71,39 +78,45 @@ export default function Nursing() {
       </section>
 
       {/* Admission Flow */}
-      <section className="py-24 bg-white">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-12">
-           <div className="text-center mb-16">
-             <h2 className="text-4xl font-bold text-medical-dark mb-4">How to Join</h2>
-             <p className="text-slate-500">A simple 4-step admission process.</p>
-           </div>
+      <section className="py-20 sm:py-28 bg-white relative overflow-hidden">
+        <div aria-hidden className="absolute -top-24 left-1/2 -translate-x-1/2 w-[40rem] h-[40rem] rounded-full bg-medical-light/30 blur-[140px] pointer-events-none" />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 relative">
+          <div className="text-center mb-16 sm:mb-20">
+            <div className="text-medical-primary font-black uppercase tracking-[0.2em] text-[10px] mb-4">Admissions 2026-27</div>
+            <h2 className="text-3xl sm:text-5xl font-black text-medical-dark tracking-tighter mb-4">How to Join</h2>
+            <p className="text-slate-500 max-w-xl mx-auto">A simple 4-step admission process — our counselors guide you at every step.</p>
+          </div>
 
-           <div className="space-y-12 relative">
-             <div className="absolute top-0 left-8 h-full w-0.5 bg-slate-100 -z-10" />
+          <div className="relative">
+            {/* connector: horizontal on lg, vertical below */}
+            <div aria-hidden className="hidden lg:block absolute top-10 left-[12.5%] right-[12.5%] h-1 rounded-full bg-linear-to-r from-medical-light via-medical-primary to-accent" />
+            <div aria-hidden className="lg:hidden absolute top-0 bottom-0 left-10 w-1 rounded-full bg-linear-to-b from-medical-light via-medical-primary to-accent" />
 
-             {[
-               { step: "01", title: "Apply Online / Visit Campus", desc: "Fill the enquiry form or visit our Delsar, Dahod campus for a personalized counseling session." },
-               { step: "02", title: "Document Verification", desc: "Our team verifies your 10th and 12th certificates for course eligibility." },
-               { step: "03", title: "Counseling & Interaction", desc: "A short interaction with our principal to understand your career goals." },
-               { step: "04", title: "Secure Your Seat", desc: "Complete the registration to confirm your admission for the current session." }
-             ].map((item, i) => (
-               <div key={i} className="flex gap-8 items-start">
-                 <div className="w-16 h-16 rounded-2xl bg-medical-primary text-white flex items-center justify-center shrink-0 font-bold text-2xl shadow-lg shadow-medical-primary/20">
-                   {item.step}
-                 </div>
-                 <div className="pt-2">
-                   <h4 className="text-2xl font-bold text-medical-dark mb-2">{item.title}</h4>
-                   <p className="text-slate-500">{item.desc}</p>
-                 </div>
-               </div>
-             ))}
-           </div>
+            <ol className="grid lg:grid-cols-4 gap-8 lg:gap-6">
+              {joinSteps.map((item, i) => (
+                <li key={item.title} className="relative flex lg:flex-col items-start lg:items-center gap-6 lg:gap-0 group">
+                  <div className="relative z-10 shrink-0 w-20 h-20 rounded-3xl bg-medical-primary text-accent flex items-center justify-center shadow-xl shadow-medical-primary/30 ring-8 ring-white transition-transform duration-500 group-hover:-translate-y-1 group-hover:rotate-6">
+                    <item.icon className="w-9 h-9" />
+                    <span className="absolute -top-2 -right-2 w-8 h-8 rounded-full bg-accent text-medical-primary text-xs font-black flex items-center justify-center ring-4 ring-white">{i + 1}</span>
+                  </div>
+                  <div className="flex-1 lg:mt-8 w-full bg-slate-50 border border-slate-100 rounded-3xl p-6 lg:text-center transition-all duration-300 group-hover:bg-white group-hover:shadow-2xl group-hover:shadow-medical-primary/10 group-hover:border-medical-primary/20">
+                    <p className="text-[10px] font-black uppercase tracking-widest text-accent-dark mb-2">Step 0{i + 1}</p>
+                    <h4 className="text-lg font-black text-medical-dark tracking-tight mb-2">{item.title}</h4>
+                    <p className="text-sm text-slate-500 leading-relaxed">{item.desc}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
 
-           <div className="mt-20 text-center">
-             <Link href="/contact" className="bg-medical-dark text-white px-10 py-5 rounded-2xl font-bold text-lg hover:bg-medical-primary transition-all inline-flex items-center mx-auto">
-               Begin Your Application <ArrowRight className="ml-3" />
-             </Link>
-           </div>
+          <div className="mt-16 flex flex-col sm:flex-row items-center justify-center gap-4">
+            <Link href="/contact" className="w-full sm:w-auto bg-medical-primary text-white px-10 py-5 rounded-2xl font-black uppercase tracking-widest text-xs hover:bg-medical-dark transition-all inline-flex items-center justify-center gap-3 shadow-xl shadow-medical-primary/20">
+              Begin Your Application <ArrowRight className="w-4 h-4" />
+            </Link>
+            <a href={site.phoneHref} className="w-full sm:w-auto bg-white border border-slate-200 text-medical-dark px-10 py-5 rounded-2xl font-black uppercase tracking-widest text-xs hover:border-medical-primary transition-all inline-flex items-center justify-center">
+              Talk to a Counselor
+            </a>
+          </div>
         </div>
       </section>
 

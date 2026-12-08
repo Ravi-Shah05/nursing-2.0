@@ -7,11 +7,20 @@ import DualPath from '@/components/DualPath';
 import Footer from '@/components/Footer';
 import FloatingCTAs from '@/components/FloatingCTAs';
 import PopupBanner from '@/components/PopupBanner';
-import { ShieldCheck, Landmark, GraduationCap, CheckCircle, MessageCircle } from 'lucide-react';
+import SchoolHighlights from '@/components/SchoolHighlights';
+import { ShieldCheck, Landmark, GraduationCap, CheckCircle, MessageCircle, Hospital, BrainCircuit, HeartPulse, TrainFront } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { motion, useScroll, useSpring } from 'motion/react';
 import { site } from '@/lib/site';
+
+// Icon + type tag per clinical partner, in the same order as site.clinicalPartners.
+const partnerMeta = [
+  { icon: Hospital, tag: 'Multi-Specialty' },
+  { icon: BrainCircuit, tag: 'Psychiatric Care' },
+  { icon: HeartPulse, tag: 'Community Health' },
+  { icon: TrainFront, tag: 'Emergency Care' },
+];
 
 export default function Home() {
   const { scrollYProgress } = useScroll();
@@ -205,26 +214,45 @@ export default function Home() {
           </div>
 
           {/* Clinical partners */}
-          <div className="grid md:grid-cols-3 gap-8">
-            {site.clinicalPartners.map((partner, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
-                className="bg-slate-950 p-10 rounded-[2.5rem] flex flex-col shadow-xl relative overflow-hidden group"
-              >
-                <div className="absolute top-0 right-0 w-32 h-32 bg-medical-primary/20 rounded-full blur-3xl translate-x-1/2 -translate-y-1/2 group-hover:scale-125 transition-transform" />
-                <div className="relative z-10">
-                  <div className="w-12 h-12 rounded-2xl bg-accent flex items-center justify-center text-medical-primary mb-8 shadow-lg">
-                    <CheckCircle className="w-6 h-6" />
+          <div className="flex items-center gap-4 mb-10">
+            <div className="h-px flex-1 bg-medical-primary/15" />
+            <span className="text-medical-primary font-black uppercase tracking-[0.3em] text-[10px]">Our Clinical Partners</span>
+            <div className="h-px flex-1 bg-medical-primary/15" />
+          </div>
+          <div className="grid sm:grid-cols-2 xl:grid-cols-4 gap-6">
+            {site.clinicalPartners.map((partner, i) => {
+              const meta = partnerMeta[i % partnerMeta.length];
+              return (
+                <motion.div
+                  key={partner.name}
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: i * 0.1 }}
+                  className="group relative h-full flex flex-col overflow-hidden rounded-[2rem] bg-linear-to-br from-medical-primary to-medical-dark p-8 border border-white/10 shadow-xl shadow-medical-primary/20 transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl hover:shadow-medical-primary/30"
+                >
+                  {/* decorative glow + index */}
+                  <div className="absolute -top-16 -right-16 w-48 h-48 bg-medical-light/10 rounded-full blur-3xl transition-transform duration-700 group-hover:scale-150" />
+                  <span className="absolute top-6 right-7 text-5xl font-black text-white/5 tracking-tighter select-none">0{i + 1}</span>
+
+                  <div className="relative z-10 flex flex-col h-full">
+                    <div className="w-14 h-14 rounded-2xl bg-accent flex items-center justify-center text-medical-primary mb-8 shadow-lg shadow-accent/20 transition-transform duration-500 group-hover:rotate-6 group-hover:scale-110">
+                      <meta.icon className="w-7 h-7" />
+                    </div>
+                    <h4 className="text-xl font-black text-white tracking-tight leading-snug mb-3 text-balance">{partner.name}</h4>
+                    <p className="text-sm text-medical-light/70 font-semibold leading-relaxed mb-8">{partner.focus}</p>
+
+                    <div className="mt-auto pt-6 border-t border-white/10 flex items-center justify-between">
+                      <span className="px-3 py-1 rounded-full bg-white/10 text-[10px] font-black uppercase tracking-widest text-accent">{meta.tag}</span>
+                      <CheckCircle className="w-5 h-5 text-white/30 transition-colors group-hover:text-accent" />
+                    </div>
                   </div>
-                  <h4 className="text-xl font-black text-white tracking-tight leading-tight mb-4">{partner.name}</h4>
-                  <p className="text-sm text-white/50 font-semibold leading-relaxed">{partner.focus}</p>
-                </div>
-              </motion.div>
-            ))}
+
+                  {/* accent underline on hover */}
+                  <div className="absolute bottom-0 left-0 h-1 w-0 bg-accent transition-all duration-500 group-hover:w-full" />
+                </motion.div>
+              );
+            })}
           </div>
 
           <p className="text-center mt-20 text-2xl md:text-3xl font-black text-medical-dark italic tracking-tight max-w-3xl mx-auto text-balance">
@@ -232,6 +260,8 @@ export default function Home() {
           </p>
         </div>
       </section>
+
+      <SchoolHighlights />
 
       <Footer />
       <FloatingCTAs />

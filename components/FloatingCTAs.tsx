@@ -1,7 +1,7 @@
 'use client';
 
 import { motion } from 'motion/react';
-import { MessageCircle, Phone, Calendar } from 'lucide-react';
+import { MessageCircle, Phone } from 'lucide-react';
 import { site } from '@/lib/site';
 
 export default function FloatingCTAs() {
@@ -31,18 +31,18 @@ export default function FloatingCTAs() {
         <Phone className="w-6 h-6" />
       </motion.a>
 
-      {/* Book Visit (Desktop/Tablet) */}
+      {/* Book Visit (Desktop) — places a call; WhatsApp has its own button above */}
       <motion.a
-        href={site.whatsapp}
-        target="_blank"
-        rel="noopener noreferrer"
+        href={site.phoneHref}
+        aria-label={`Call ${site.phoneDisplay} to book a campus visit`}
+        title={`Call ${site.phoneDisplay}`}
         initial={{ x: 100, opacity: 0 }}
         animate={{ x: 0, opacity: 1 }}
         className="hidden lg:flex items-center bg-white border border-slate-200 rounded-full pl-6 pr-1 pt-1 pb-1 shadow-2xl group cursor-pointer hover:border-medical-primary transition-all"
       >
         <span className="text-sm font-bold text-slate-700 mr-4">Book Campus Visit</span>
         <div className="w-10 h-10 bg-accent rounded-full flex items-center justify-center group-hover:scale-105 transition-transform">
-           <Calendar className="w-5 h-5 text-medical-dark" />
+           <Phone className="w-5 h-5 text-medical-dark" />
         </div>
       </motion.a>
     </div>
