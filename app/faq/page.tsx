@@ -6,6 +6,7 @@ import { ChevronDown, Plus, Minus, Search, HelpCircle, BookOpen, GraduationCap, 
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import { site } from '@/lib/site';
+import PageHero from '@/components/PageHero';
 
 const faqData = [
   {
@@ -94,6 +95,8 @@ const faqData = [
   }
 ];
 
+const totalQuestions = faqData.reduce((n, c) => n + c.questions.length, 0);
+
 export default function FAQPage() {
   const [activeId, setActiveId] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
@@ -113,56 +116,43 @@ export default function FAQPage() {
   const categories = ['All', ...faqData.map(cat => cat.category)];
 
   return (
-    <main className="min-h-screen bg-slate-50 pt-20">
+    <main className="min-h-screen bg-slate-50">
       <Navbar />
       
-      {/* Hero Section */}
-      <section className="bg-medical-dark py-24 relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-full h-full bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10 pointer-events-none"></div>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 relative z-10 text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="inline-block px-4 py-1.5 bg-medical-primary/20 backdrop-blur-md rounded-full border border-medical-primary/30 text-accent font-black text-[10px] uppercase tracking-[0.2em] mb-6"
-          >
-            Support Center
-          </motion.div>
-          <motion.h1 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 }}
-            className="text-5xl md:text-7xl font-black text-white tracking-tighter mb-8"
-          >
-            Frequently Asked <span className="text-medical-primary">Questions</span>
-          </motion.h1>
-          
-          <motion.div 
-             initial={{ opacity: 0, y: 20 }}
-             animate={{ opacity: 1, y: 0 }}
-             transition={{ delay: 0.2 }}
-             className="max-w-2xl mx-auto relative group"
-          >
-            <Search className="absolute left-6 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-medical-primary transition-colors h-5 w-5" />
-            <input 
-              type="text"
-              placeholder="Search for questions related to admissions, courses, fees..."
-              className="w-full bg-white/10 border border-white/20 rounded-2xl py-6 pl-16 pr-8 text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-medical-primary/50 focus:bg-white/15 transition-all text-lg font-medium backdrop-blur-sm"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-            />
-          </motion.div>
+      <PageHero
+        align="center"
+        nextBg="white"
+        eyebrow="Support Center"
+        title={<>Frequently Asked <span className="text-accent">Questions</span></>}
+        description="Quick answers about admissions, courses, campus life and fees — for both the College of Nursing and Sunrise Public School."
+        stats={[
+          { value: String(totalQuestions), label: 'Answers' },
+          { value: String(faqData.length), label: 'Topics' },
+          { value: '24h', label: 'Callback' },
+        ]}
+      >
+        <div className="max-w-2xl mx-auto relative group">
+          <Search className="absolute z-10 pointer-events-none left-5 sm:left-6 top-1/2 -translate-y-1/2 text-white/50 group-focus-within:text-accent transition-colors h-5 w-5" />
+          <input
+            type="search"
+            aria-label="Search questions"
+            placeholder="Search admissions, courses, fees..."
+            className="w-full bg-white/10 border border-white/20 rounded-2xl py-4 sm:py-5 pl-14 sm:pl-16 pr-6 text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-accent/60 focus:bg-white/15 transition-all text-base sm:text-lg font-medium backdrop-blur-md shadow-2xl"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+          />
         </div>
-      </section>
+      </PageHero>
 
       {/* Category Pills */}
-      <section className="py-12 bg-white border-b border-slate-100 sticky top-20 z-30 shadow-sm">
+      <section className="py-5 sm:py-8 bg-white border-b border-slate-100 sticky top-20 z-30 shadow-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
-          <div className="flex flex-wrap justify-center gap-4">
+          <div className="flex sm:flex-wrap sm:justify-center gap-3 overflow-x-auto scrollbar-hide -mx-4 px-4 sm:mx-0 sm:px-0">
             {categories.map((cat) => (
               <button
                 key={cat}
                 onClick={() => setActiveCategory(cat)}
-                className={`px-8 py-3 rounded-full text-xs font-black uppercase tracking-widest transition-all ${
+                className={`shrink-0 px-6 sm:px-8 py-3 rounded-full text-xs font-black uppercase tracking-widest transition-all ${
                   activeCategory === cat 
                     ? 'bg-medical-primary text-white shadow-xl shadow-medical-primary/20 scale-105' 
                     : 'bg-slate-100 text-slate-600 hover:bg-slate-200'

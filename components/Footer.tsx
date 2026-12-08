@@ -30,13 +30,13 @@ export default function Footer() {
               Sunrise College of Nursing, part of the Sunrise Group of Education, Dahod — shaping compassionate nurses and building healthcare leaders through quality education and real clinical exposure.
             </p>
             <div className="flex space-x-4">
-              <a href={site.whatsapp} aria-label="WhatsApp" className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:bg-medical-primary hover:text-white transition-all">
+              <a href={site.whatsapp} aria-label="WhatsApp" className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:bg-white/10 hover:border-white hover:text-white transition-all">
                 <MessageCircle className="w-4 h-4" />
               </a>
-              <a href="#" aria-label="Facebook" className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:bg-medical-primary hover:text-white transition-all">
+              <a href={site.social.facebook} target="_blank" rel="noopener noreferrer" aria-label="Sunrise on Facebook" className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:bg-white/10 hover:border-white hover:text-white transition-all">
                 <Facebook className="w-4 h-4" />
               </a>
-              <a href="#" aria-label="Instagram" className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:bg-medical-primary hover:text-white transition-all">
+              <a href={site.social.instagram} target="_blank" rel="noopener noreferrer" aria-label="Sunrise on Instagram" className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:bg-white/10 hover:border-white hover:text-white transition-all">
                 <Instagram className="w-4 h-4" />
               </a>
             </div>
@@ -46,14 +46,14 @@ export default function Footer() {
           <div>
             <h4 className="text-white text-xs font-black uppercase tracking-[0.2em] mb-10">Quick Links</h4>
             <ul className="space-y-5 text-sm font-semibold">
-              <li><Link href="/contact" className="hover:text-medical-primary transition-colors">Admissions 2026-27</Link></li>
-              <li><Link href="/nursing" className="hover:text-medical-primary transition-colors">Nursing College</Link></li>
-              <li><Link href="/school" className="hover:text-medical-primary transition-colors">Sunrise Public School</Link></li>
-              <li><Link href="/activities" className="hover:text-medical-primary transition-colors">Student Activities</Link></li>
-              <li><Link href="/facilities" className="hover:text-medical-primary transition-colors">Campus Facilities</Link></li>
-              <li><Link href="/gallery" className="hover:text-medical-primary transition-colors">Campus Gallery</Link></li>
-              <li><Link href="/about" className="hover:text-medical-primary transition-colors">About Us</Link></li>
-              <li><Link href="/faq" className="hover:text-medical-primary transition-colors">Help &amp; FAQ</Link></li>
+              <li><Link href="/contact" className="inline-block hover:text-white hover:translate-x-1 transition-all duration-200">Admissions 2026-27</Link></li>
+              <li><Link href="/nursing" className="inline-block hover:text-white hover:translate-x-1 transition-all duration-200">Nursing College</Link></li>
+              <li><Link href="/school" className="inline-block hover:text-white hover:translate-x-1 transition-all duration-200">Sunrise Public School</Link></li>
+              <li><Link href="/activities" className="inline-block hover:text-white hover:translate-x-1 transition-all duration-200">Student Activities</Link></li>
+              <li><Link href="/facilities" className="inline-block hover:text-white hover:translate-x-1 transition-all duration-200">Campus Facilities</Link></li>
+              <li><Link href="/gallery" className="inline-block hover:text-white hover:translate-x-1 transition-all duration-200">Campus Gallery</Link></li>
+              <li><Link href="/about" className="inline-block hover:text-white hover:translate-x-1 transition-all duration-200">About Us</Link></li>
+              <li><Link href="/faq" className="inline-block hover:text-white hover:translate-x-1 transition-all duration-200">Help &amp; FAQ</Link></li>
             </ul>
           </div>
 
@@ -61,12 +61,12 @@ export default function Footer() {
           <div>
             <h4 className="text-white text-xs font-black uppercase tracking-[0.2em] mb-10">Nursing Programs</h4>
             <ul className="space-y-5 text-sm font-semibold">
-              <li><Link href="/nursing" className="hover:text-medical-primary transition-colors">M.Sc. Nursing</Link></li>
-              <li><Link href="/nursing" className="hover:text-medical-primary transition-colors">P.B.B.Sc. Nursing</Link></li>
-              <li><Link href="/nursing" className="hover:text-medical-primary transition-colors">B.Sc. Nursing</Link></li>
-              <li><Link href="/nursing" className="hover:text-medical-primary transition-colors">GNM Diploma</Link></li>
-              <li><Link href="/nursing" className="hover:text-medical-primary transition-colors">ANM Certificate</Link></li>
-              <li><Link href="/nursing" className="hover:text-medical-primary transition-colors">D.M.L.T</Link></li>
+              <li><Link href="/nursing" className="inline-block hover:text-white hover:translate-x-1 transition-all duration-200">M.Sc. Nursing</Link></li>
+              <li><Link href="/nursing" className="inline-block hover:text-white hover:translate-x-1 transition-all duration-200">P.B.B.Sc. Nursing</Link></li>
+              <li><Link href="/nursing" className="inline-block hover:text-white hover:translate-x-1 transition-all duration-200">B.Sc. Nursing</Link></li>
+              <li><Link href="/nursing" className="inline-block hover:text-white hover:translate-x-1 transition-all duration-200">GNM Diploma</Link></li>
+              <li><Link href="/nursing" className="inline-block hover:text-white hover:translate-x-1 transition-all duration-200">ANM Certificate</Link></li>
+              <li><Link href="/nursing" className="inline-block hover:text-white hover:translate-x-1 transition-all duration-200">D.M.L.T</Link></li>
             </ul>
           </div>
 

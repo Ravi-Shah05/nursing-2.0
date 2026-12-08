@@ -10,22 +10,28 @@ import Link from 'next/link';
 
 import { useMousePosition } from '@/hooks/use-mouse-position';
 import { site } from '@/lib/site';
+import { useState } from 'react';
+import SuccessModal from '@/components/SuccessModal';
+import { nameSchema, phoneSchema, digitsOnly } from '@/lib/validation';
 
 const formSchema = z.object({
-  name: z.string().min(2, 'Name is required'),
-  phone: z.string().min(10, 'Valid phone number required'),
-  course: z.enum(['M.Sc Nursing', 'P.B.B.Sc Nursing', 'B.Sc Nursing', 'GNM', 'ANM', 'D.M.L.T', 'School Admission']),
+  name: nameSchema,
+  phone: phoneSchema,
+  course: z.enum(['M.Sc Nursing', 'P.B.B.Sc Nursing', 'B.Sc Nursing', 'GNM', 'ANM', 'D.M.L.T', 'School Admission'], { message: 'Please select a course' }),
 });
+type HeroEnquiry = z.infer<typeof formSchema>;
 
 export default function Hero() {
   const { x, y } = useMousePosition();
-  const { register, handleSubmit, formState: { errors } } = useForm({
-    resolver: zodResolver(formSchema)
+  const { register, handleSubmit, reset, formState: { errors } } = useForm<HeroEnquiry>({
+    resolver: zodResolver(formSchema),
+    mode: 'onTouched',
   });
+  const [sent, setSent] = useState<HeroEnquiry | null>(null);
 
-  const onSubmit = (data: any) => {
-    console.log(data);
-    alert('Thank you for your enquiry! Our counselor will call you within 24 hours.');
+  const onSubmit = (data: HeroEnquiry) => {
+    setSent(data);
+    reset();
   };
 
   return (
@@ -172,7 +178,7 @@ export default function Hero() {
                 <p className="text-sm text-slate-500">Get a free counseling session today.</p>
                </div>
 
-               <form id="hero-enquiry-form" onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+               <form id="hero-enquiry-form" noValidate onSubmit={handleSubmit(onSubmit)} className="space-y-4">
                   <div>
                     <input 
                       {...register('name')}
@@ -180,17 +186,18 @@ export default function Hero() {
                       placeholder="Full Name"
                       className="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-3.5 text-sm focus:outline-none focus:border-medical-primary transition-all"
                     />
-                    {errors.name && <p className="text-red-500 text-xs mt-1">{(errors.name as any).message}</p>}
+                    {errors.name && <p className="text-red-500 text-xs mt-1">{errors.name.message}</p>}
                   </div>
 
                   <div>
                     <input 
-                      {...register('phone')}
+                      {...register('phone', { onChange: (e) => { e.target.value = digitsOnly(e.target.value); } })}
                       type="tel" 
-                      placeholder="Phone Number"
+                      inputMode="numeric"
+                      placeholder="10-digit Mobile Number"
                       className="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-3.5 text-sm focus:outline-none focus:border-medical-primary transition-all"
                     />
-                    {errors.phone && <p className="text-red-500 text-xs mt-1">{(errors.phone as any).message}</p>}
+                    {errors.phone && <p className="text-red-500 text-xs mt-1">{errors.phone.message}</p>}
                   </div>
 
                   <div>
@@ -208,6 +215,7 @@ export default function Hero() {
                       <option value="D.M.L.T">D.M.L.T (2 Years)</option>
                       <option value="School Admission">Sunrise Public School (1-12)</option>
                     </select>
+                    {errors.course && <p className="text-red-500 text-xs mt-1">{errors.course.message}</p>}
                   </div>
 
                   <button 
@@ -232,6 +240,13 @@ export default function Hero() {
 
         </div>
       </div>
+      <SuccessModal
+        open={!!sent}
+        onClose={() => setSent(null)}
+        title="Enquiry Received!"
+        message="Thank you! Our admissions counselor will call you within 24 hours."
+        whatsappHref={sent ? `${site.whatsapp}?text=${encodeURIComponent(`Hello Sunrise, please call me back.\nName: ${sent.name}\nPhone: +91 ${sent.phone}\nInterested in: ${sent.course}`)}` : undefined}
+      />
     </section>
   );
 }

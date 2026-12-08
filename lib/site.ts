@@ -13,6 +13,10 @@ export const site = {
   phoneHref: 'tel:+917567000589',
   whatsapp: 'https://wa.me/917567000589',
   email: 'spsinfo1412@gmail.com',
+  social: {
+    instagram: 'https://www.instagram.com/sunrise_college_of_nursing',
+    facebook: 'https://www.facebook.com/share/1EynFhJyLB/',
+  },
   address: {
     line1: 'Opp. Ambika Petrol Pump, Chakaliya Road,',
     line2: 'Delsar, Dahod - 389151, Gujarat',
